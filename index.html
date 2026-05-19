@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header>
+      <div class="logo">☆ FILM LAB ☆</div>
+      <div class="tagline">analog filters for digital photos</div>
+    </header>
+
+    <main>
+      <div class="canvas-frame" id="dropzone">
+        <canvas id="canvas"></canvas>
+        <div class="upload-prompt" id="uploadPrompt">
+          <div class="upload-icon">⬚</div>
+          <div class="upload-text">drop a photo or click to upload</div>
+          <div class="upload-sub">jpg · png · webp · any size</div>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </main>
+
+    <div class="controls">
+
+      <!-- Film Stock -->
+      <section class="panel">
+        <div class="panel-label">FILM STOCK</div>
+        <div class="film-rolls">
+
+          <button class="film-btn" data-filter="ektar100">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body ektar">
+                <span class="brand">KODAK</span>
+                <span class="stock">EKTAR<br>100</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+          <button class="film-btn" data-filter="kodakGold200">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body gold">
+                <span class="brand">KODAK</span>
+                <span class="stock">GOLD<br>200</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+          <button class="film-btn" data-filter="kodakColorPlus200">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body colorplus">
+                <span class="brand">KODAK</span>
+                <span class="stock">COLOR<br>PLUS</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+          <button class="film-btn" data-filter="kodakPortra400">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body portra">
+                <span class="brand">KODAK</span>
+                <span class="stock">PORTRA<br>400</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+          <button class="film-btn" data-filter="fujiC200">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body fuji">
+                <span class="brand">FUJIFILM</span>
+                <span class="stock">C200</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+          <button class="film-btn" data-filter="cinestill800">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body cinestill">
+                <span class="brand">CINE</span>
+                <span class="stock">STILL<br>800T</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+          <button class="film-btn" data-filter="ilfordHP5">
+            <div class="canister">
+              <div class="cap"></div>
+              <div class="body ilford">
+                <span class="brand">ILFORD</span>
+                <span class="stock">HP5<br>PLUS</span>
+              </div>
+              <div class="cap"></div>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Per-filter controls (shown when a stock is selected) -->
+        <div class="filter-controls" id="filterControls">
+          <div class="slider-row">
+            <span class="slider-label">COLOR</span>
+            <input type="range" id="colorSlider" min="0" max="200" value="100">
+            <span class="slider-val" id="colorVal">100%</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">GRAIN</span>
+            <input type="range" id="grainSlider" min="0" max="200" value="100">
+            <span class="slider-val" id="grainVal">100%</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">GRAIN SIZE</span>
+            <input type="range" id="grainSizeSlider" min="0" max="100" value="20">
+            <span class="slider-val" id="grainSizeVal">20</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">VIGNETTE</span>
+            <input type="range" id="vignetteSlider" min="0" max="200" value="0">
+            <span class="slider-val" id="vignetteVal">0</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Toggles -->
+      <section class="panel toggles-row">
+
+        <div class="toggle-group">
+          <div class="panel-label">DATE STAMP</div>
+          <button class="pill-btn" id="metadataToggle">OFF</button>
+          <div class="stamp-size-row" id="stampSizeRow">
+            <input type="range" id="stampSizeSlider" min="0" max="200" value="100">
+            <span class="slider-val" id="stampSizeVal">100%</span>
+          </div>
+        </div>
+
+        <div class="toggle-group leak-group">
+          <div class="panel-label">LIGHT LEAK</div>
+          <div class="leak-row">
+            <button class="leak-btn active" data-leak="0">NONE</button>
+            <button class="leak-btn" data-leak="1">CORNER</button>
+            <button class="leak-btn" data-leak="2">TOP BLEED</button>
+            <button class="leak-btn" data-leak="3">H. STREAK</button>
+            <button class="leak-btn" data-leak="4">V. STREAK</button>
+          </div>
+          <div class="leak-hint" id="leakHint">drag on photo to reposition</div>
+        </div>
+
+      </section>
+
+      <!-- Film Border -->
+      <section class="panel">
+        <div class="panel-label">FILM BORDER</div>
+        <div class="border-controls">
+          <div class="border-types">
+            <button class="border-btn active" data-border="none">NONE</button>
+            <button class="border-btn" data-border="film">FILM</button>
+          </div>
+          <div class="orient-group" id="orientGroup">
+            <button class="orient-btn active" data-orient="h">&#x2014; H</button>
+            <button class="orient-btn" data-orient="v">| &nbsp;V</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="panel">
+        <button class="download-btn" id="downloadBtn" disabled>↓ &nbsp; SAVE PHOTO</button>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
